@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Insights Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-blur"></div>
+    
+    <div class="container fade-in">
+        <header>
+            <h1>User Insights</h1>
+            <p class="subtitle">Real-time tournament entry metrics and user activity dashboard.</p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="card">
+                <div class="stat-label">Active Users (>1 Tournament)</div>
+                <div class="stat-value" id="active-users-val">...</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">Total Tournament Entries</div>
+                <div class="stat-value" id="total-entries-val">...</div>
+            </div>
+        </section>
+
+        <section class="chart-container fade-in" style="animation-delay: 0.2s;">
+            <div class="chart-header">
+                <h2>Top Users by Entries</h2>
+                <p class="subtitle">Distribution of tournament entries across user emails.</p>
+            </div>
+            
+            <div class="chart-area">
+                <!-- Bars will be injected here -->
+            </div>
+
+            <div class="table-container">
+                <table id="distribution-table">
+                    <thead>
+                        <tr>
+                            <th>User Email</th>
+                            <th style="text-align: right;">Entries Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
